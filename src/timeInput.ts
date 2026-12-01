@@ -39,8 +39,11 @@ export function parseTimeInput(input: TimeInput | DurationInput): TimeInputResul
   if ('durationMinutes' in input) {
     const durationText = input.durationMinutes.trim();
     const duration = Number(durationText);
-    if (!/^[0-9]+$/.test(durationText) || duration < 1 || duration > MAX_DURATION) {
+    if (!/^[0-9]+$/.test(durationText) || duration < 1) {
       return { ok: false, reason: `Duration must be a whole number from 1 to ${MAX_DURATION} minutes.` };
+    }
+    if (duration > MAX_DURATION) {
+      return { ok: false, reason: `Enter ${MAX_DURATION} minutes or less.` };
     }
     return { ok: true, times: { now, start, end: start + duration } };
   }
