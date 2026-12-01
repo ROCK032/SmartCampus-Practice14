@@ -116,7 +116,7 @@ describe('duration input to booking rules integration', () => {
     });
   });
 
-  it.each(['0', '121', '2.5', 'abc', '3e1', '0x1e', '+30', '30.0'])(
+  it.each(['0', '2.5', 'abc', '3e1', '0x1e', '+30', '30.0'])(
     'rejects the duration %j',
     (durationMinutes) => {
       expect(parseTimeInput({ ...input, durationMinutes })).toEqual({
@@ -124,6 +124,13 @@ describe('duration input to booking rules integration', () => {
       });
     },
   );
+
+  it('tells the user how to correct a 121-minute duration', () => {
+    expect(parseTimeInput({ ...input, durationMinutes: '121' })).toEqual({
+      ok: false,
+      reason: 'Enter 120 minutes or less.',
+    });
+  });
 
   it.each([
     ['10:30', '30', 660, 'overlap'],
