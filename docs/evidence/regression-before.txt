@@ -25,7 +25,7 @@ AssertionError: expected { ok: false, …(1) } to deeply equal { ok: false, …(
   }
 
  ❯ src/timeInput.test.ts:129:66
-    127| 
+    127|
     128|   it('tells the user how to correct a 121-minute duration', () => {
     129|     expect(parseTimeInput({ ...input, durationMinutes: '121' })).toEqu…
        |                                                                  ^
@@ -38,4 +38,3 @@ AssertionError: expected { ok: false, …(1) } to deeply equal { ok: false, …(
       Tests  1 failed | 45 skipped (46)
    Start at  16:27:32
    Duration  472ms (transform 72ms, setup 0ms, collect 74ms, tests 10ms, environment 0ms, prepare 114ms)
-

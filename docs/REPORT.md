@@ -15,6 +15,8 @@ The React form now displays **Enter 120 minutes or less.** when a whole-number d
 | Human review | Pending independent teammate review |
 | Merge and live demo | Pending approval and successful final checks |
 
+[Screenshot of the two open Issues](evidence/github-issues.jpg).
+
 ## Author verification
 
 The unmodified baseline and proposed branch each passed `npm run verify` with 103 tests, plus lint, type checking and build. The focused 121-minute assertion was run against the unchanged parser first. It failed because the baseline returned the generic message, then passed with the correction.
