@@ -12,8 +12,9 @@ The React form now displays **Enter 120 minutes or less.** when a whole-number d
 | Feature branch | `fix/duration-feedback` |
 | Code commit | [`f3e41a4`](https://github.com/ROCK032/SmartCampus-Practice14/commit/f3e41a4099551aa31464a5f1a3771cef6d0fbcdc) |
 | Pull request | [#3](https://github.com/ROCK032/SmartCampus-Practice14/pull/3) |
-| Human review | Pending independent teammate review |
-| Merge and live demo | Pending approval and successful final checks |
+| Human review | [Approved by `diyorbek-khisabiddinov`](https://github.com/ROCK032/SmartCampus-Practice14/pull/3#pullrequestreview-6130811816). Both review threads resolved. |
+| Final merge | [`2044c2e`](https://github.com/ROCK032/SmartCampus-Practice14/commit/2044c2eb6badafaf8abc891f30e0ead216eb360f) merged into `main`. Issues #1 and #2 closed as completed. |
+| Deliverables | [Published demo](https://rock032.github.io/SmartCampus-Practice14/) and [standalone HTML export](https://github.com/ROCK032/SmartCampus-Practice14/blob/5ea158d6b12352bbbc9be43ed1c41f4075c24715/SmartCampus_Practice14_Demo.html) |
 
 [Screenshot of the two open Issues](evidence/github-issues.jpg).
 
@@ -34,6 +35,23 @@ Reproduce the browser cases with current time set to 09:00. A101 has a fictional
 | A101 booking list | Same before and after checks | Calculus 201 stayed at 10:00–11:00. |
 
 [Before screenshot](evidence/duration-121-before.png) and [after screenshot](evidence/duration-121-after.png). Test output includes the [baseline](evidence/baseline-verify.txt), [expected regression failure](evidence/regression-before.txt), [updated checks](evidence/updated-verify.txt) and [Chromium checks](evidence/browser-checks.txt).
+
+## Human review and merge
+
+On 1 December 2026, `diyorbek-khisabiddinov` reviewed the validation change and regression test, ran `npm run verify` and confirmed all seven scenarios in the table above.
+
+| Reviewer question | Author response |
+| --- | --- |
+| [What happens with a leading zero?](https://github.com/ROCK032/SmartCampus-Practice14/pull/3#discussion_r4753732988) | [`0121` parses as 121 and receives the same instruction to shorten the booking.](https://github.com/ROCK032/SmartCampus-Practice14/pull/3#discussion_r4753810865) |
+| [Should the test cover spaces or a larger number?](https://github.com/ROCK032/SmartCampus-Practice14/pull/3#discussion_r4753732997) | [The regression focuses on 120 and 121. The parser already trims whitespace and applies the same cap to larger numbers.](https://github.com/ROCK032/SmartCampus-Practice14/pull/3#discussion_r4753812614) |
+
+Both discussions were resolved. The approved commit passed lint, type checking, all 103 tests and the production build before merge. The [PR conversation screenshot](evidence/github-pr-review.png) records the approval and merge.
+
+## Published demo
+
+The approved build is live on GitHub Pages. On the published site with room C303 and a 10:30 start, 120 minutes returned **Available** until 12:30. Entering 121 minutes returned **Unavailable** with **Enter 120 minutes or less.**
+
+[Open the published site](https://rock032.github.io/SmartCampus-Practice14/) or [download the standalone HTML](https://github.com/ROCK032/SmartCampus-Practice14/blob/5ea158d6b12352bbbc9be43ed1c41f4075c24715/SmartCampus_Practice14_Demo.html).
 
 ## AI-assisted review log
 
@@ -56,4 +74,4 @@ Codex using GPT-6 reviewed the source diff in read-only mode. The exact model re
 
 ## Reflection
 
-The focused test made the difference between generic feedback and a concrete correction visible before the implementation changed. The same reproducible cases let the reviewer verify both the fix and the existing booking behavior.
+The focused test made the difference between generic feedback and a concrete correction visible before the implementation changed. Reproducing the same cases let the reviewer confirm the fix and the existing booking behavior. The review clarified how the form handles leading zeros, whitespace and durations beyond the limit.
