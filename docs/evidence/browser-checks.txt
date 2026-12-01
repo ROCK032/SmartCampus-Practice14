@@ -1,0 +1,14 @@
+before | 121 minutes | Unavailable | Duration must be a whole number from 1 to 120 minutes.
+before | 0 minutes | Unavailable | Duration must be a whole number from 1 to 120 minutes.
+before | 120 minutes | Available | Room A101 is available from 11:00 to 13:00.
+before | Overlap | Unavailable | Overlaps existing booking "Calculus 201" (10:00–11:00).
+before | Blocked room | Unavailable | Room B202 is currently blocked and unavailable for booking.
+before | Adjacent intervals | Available | Room A101 is available from 11:00 to 11:30.
+before | A101 booking list remained unchanged
+after | 121 minutes | Unavailable | Enter 120 minutes or less.
+after | 0 minutes | Unavailable | Duration must be a whole number from 1 to 120 minutes.
+after | 120 minutes | Available | Room A101 is available from 11:00 to 13:00.
+after | Overlap | Unavailable | Overlaps existing booking "Calculus 201" (10:00–11:00).
+after | Blocked room | Unavailable | Room B202 is currently blocked and unavailable for booking.
+after | Adjacent intervals | Available | Room A101 is available from 11:00 to 11:30.
+after | A101 booking list remained unchanged
